@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "revision": 2,
+  "generatedAt": "2026-12-18T08:57:46Z",
+  "minLauncherVersion": "0.2.1",
+  "games": [
+    {
+      "schema": 1,
+      "id": "bmfmo-online",
+      "title": "Biker Mice from Mars Online",
+      "shortTitle": "BMFMO Online",
+      "tagline": "Carreras de motos a pantalla completa, cada piloto en su PC.",
+      "description": "Juego en línea para 2 jugadores (modo original) y una vista previa experimental de 3 jugadores donde cada piloto ve solo su moto. Usa RetroArch Netplay con un núcleo Snes9x modificado y requiere tu copia legítima del cartucho.",
+      "genres": [
+        "Carreras",
+        "Combate",
+        "Online"
+      ],
+      "players": {
+        "min": 2,
+        "max": 3,
+        "online": true,
+        "local": false
+      },
+      "status": "alpha",
+      "featured": false,
+      "versionHint": "0.3.8-rc",
+      "languages": [
+        "es"
+      ],
+      "requirements": {
+        "os": "Windows 10/11 64 bits",
+        "original": {
+          "kind": "cartridge-dump",
+          "title": "Biker Mice from Mars (SNES, USA)",
+          "sources": [
+            "Volcado de tu propio cartucho"
+          ],
+          "note": "Se verifica por CRC32. El parche de 3 jugadores se aplica a una copia local."
+        }
+      },
+      "legal": {
+        "classification": "requires_user_install",
+        "license": "RetroArch (GPLv3), Snes9x (licencia no comercial), Qt 6 (LGPLv3)",
+        "notes": "La licencia de Snes9x prohíbe el uso comercial: compatible con una plataforma sin fines de lucro, pero impide cualquier monetización ligada a este título."
+      },
+      "network": {
+        "current": "RetroArch Netplay sobre Tailscale",
+        "planned": "Puente de transporte del launcher — requiere análisis de Netplay",
+        "ports": []
+      },
+      "adapter": {
+        "kind": "external-launcher",
+        "windows": {
+          "installCandidates": [
+            "%LOCALAPPDATA%\\Programs\\BMFMO-Online"
+          ],
+          "executable": "BMFMO-Online.exe",
+          "version": {
+            "source": "exe"
+          },
+          "dataDirs": [
+            "%LOCALAPPDATA%\\BMFMO-Online"
+          ],
+          "logDirs": [],
+          "distribution": {
+            "repo": "SC-Sergio/BMFMO-Online-Releases",
+            "prerelease": true,
+            "installerPrefix": "BMFMO-Online-Setup-",
+            "installerSuffix": ".exe",
+            "checksum": {
+              "kind": "sums",
+              "prefix": "SHA256SUMS"
+            },
+            "installerArgs": [
+              "/SILENT",
+              "/SUPPRESSMSGBOXES",
+              "/NORESTART",
+              "/SP-"
+            ],
+            "uninstallKey": "{C4AF057E-A5F0-47AA-BEAA-FF8EC57975E2}_is1"
+          }
+        }
+      },
+      "links": {
+        "releases": "https://github.com/SC-Sergio/BMFMO-Online-Releases",
+        "sourcePrivate": "SC-Sergio/Proyecto-BMFMO-Coop-Online"
+      },
+      "art": {
+        "hueA": 18,
+        "hueB": 200,
+        "motif": "speed"
+      },
+      "changelog": [
+        {
+          "version": "0.3.8-rc",
+          "date": "2026-11",
+          "notes": "Vista previa experimental de 3 jugadores; pendiente de validación entre tres equipos."
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "bomberman64-online",
+      "title": "Bomberman 64 Online",
+      "shortTitle": "BM64 Online",
+      "tagline": "Batallas de bombas para cuatro, cada uno desde su casa.",
+      "description": "Launcher en Rust/Tauri con emulación de Nintendo 64, netplay, menús nativos y modo batalla mejorado. Requiere tu propia copia del cartucho original.",
+      "genres": [
+        "Party",
+        "Batalla",
+        "Online"
+      ],
+      "players": {
+        "min": 2,
+        "max": 4,
+        "online": true,
+        "local": true
+      },
+      "status": "preview",
+      "featured": true,
+      "versionHint": "0.6.0-preview.5",
+      "languages": [
+        "es"
+      ],
+      "requirements": {
+        "os": "Windows 10/11 64 bits",
+        "original": {
+          "kind": "cartridge-dump",
+          "title": "Bomberman 64 (N64, USA)",
+          "sources": [
+            "Volcado de tu propio cartucho"
+          ],
+          "note": "La ROM se usa localmente y nunca se distribuye."
+        }
+      },
+      "legal": {
+        "classification": "requires_user_install",
+        "license": "Código propio (ver repositorio) + emulador de terceros",
+        "notes": "Sin ROM. Revisar licencia del núcleo de emulación antes de cualquier publicación pública."
+      },
+      "network": {
+        "current": "Netplay propio con servicio de señalización",
+        "planned": "Migrar señalización al servicio común del launcher",
+        "ports": []
+      },
+      "adapter": {
+        "kind": "external-launcher",
+        "windows": {
+          "installCandidates": [
+            "%LOCALAPPDATA%\\Bomberman 64 Online Multiplayer"
+          ],
+          "executable": "bm64-online.exe",
+          "version": {
+            "source": "exe"
+          },
+          "dataDirs": [
+            "%LOCALAPPDATA%\\io.github.scsergio.bm64online"
+          ],
+          "logDirs": [
+            "%LOCALAPPDATA%\\io.github.scsergio.bm64online\\logs"
+          ],
+          "distribution": {
+            "repo": "SC-Sergio/BombermanN64-Online-Releases",
+            "prerelease": true,
+            "installerPrefix": "Bomberman64-Online-",
+            "installerSuffix": "-Setup.exe",
+            "checksum": {
+              "kind": "sums",
+              "prefix": "SHA256SUMS"
+            },
+            "installerArgs": [
+              "/P"
+            ],
+            "uninstallKey": "Bomberman 64 Online Multiplayer"
+          }
+        }
+      },
+      "links": {
+        "releases": "https://github.com/SC-Sergio/BombermanN64-Online-Releases",
+        "sourcePrivate": "SC-Sergio/BombermanN64-Online-Multiplayer"
+      },
+      "art": {
+        "hueA": 210,
+        "hueB": 330,
+        "motif": "grid"
+      },
+      "changelog": [
+        {
+          "version": "0.2.0-preview.5",
+          "date": "2026-12",
+          "notes": "Correcciones de playtest, lag de inicio y panorámico."
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "goldeneye-online-hd",
+      "title": "GoldenEye 007 Online HD",
+      "shortTitle": "GE007 Online HD",
+      "tagline": "Multijugador clásico de 2 a 4 agentes, ahora en línea y en HD.",
+      "description": "Edición online sobre un port nativo para PC con netcode propio y servidor de salas. Se compila en tu equipo a partir de tu propia copia del cartucho (validada por SHA-1). Vista previa experimental.",
+      "genres": [
+        "Disparos",
+        "Multijugador",
+        "Online"
+      ],
+      "players": {
+        "min": 2,
+        "max": 4,
+        "online": true,
+        "local": false
+      },
+      "status": "preview",
+      "featured": false,
+      "versionHint": "0.1.0-preview.4",
+      "languages": [
+        "es"
+      ],
+      "requirements": {
+        "os": "Windows 10/11 64 bits",
+        "original": {
+          "kind": "cartridge-dump",
+          "title": "GoldenEye 007 (N64, USA)",
+          "sources": [
+            "Volcado de tu propio cartucho"
+          ],
+          "note": "Los datos del juego se generan en tu PC a partir de tu ROM; nunca se distribuyen."
+        }
+      },
+      "legal": {
+        "classification": "pending_review",
+        "license": "Port comunitario + parches propios (ver engine/patches)",
+        "notes": "Revisar la licencia del port base antes de cualquier distribución fuera del grupo privado."
+      },
+      "network": {
+        "current": "Salas por código sobre Tailscale o UDP 27008",
+        "planned": "Transporte del launcher con NAT traversal",
+        "ports": [
+          "UDP 27008"
+        ]
+      },
+      "adapter": {
+        "kind": "external-launcher",
+        "windows": {
+          "installCandidates": [
+            "%LOCALAPPDATA%\\Programs\\GoldenEye007-Online-HD"
+          ],
+          "executable": "GoldenEye007-Online-HD.exe",
+          "version": {
+            "source": "text",
+            "file": "version.txt"
+          },
+          "dataDirs": [
+            "%LOCALAPPDATA%\\GE007OnlineHD"
+          ],
+          "logDirs": [
+            "%LOCALAPPDATA%\\Programs\\GoldenEye007-Online-HD\\logs"
+          ],
+          "distribution": {
+            "repo": "SC-Sergio/GoldenNike007-N64-Online-Releases",
+            "prerelease": true,
+            "installerPrefix": "GoldenEye007-Online-HD-v",
+            "installerSuffix": "-Setup.exe",
+            "checksum": {
+              "kind": "sidecar"
+            },
+            "installerArgs": [
+              "--silent",
+              "--no-shortcuts"
+            ]
+          }
+        }
+      },
+      "links": {
+        "releases": "https://github.com/SC-Sergio/GoldenNike007-N64-Online-Releases",
+        "sourcePrivate": "SC-Sergio/GoldenNike007-N64-Online-"
+      },
+      "art": {
+        "hueA": 44,
+        "hueB": 220,
+        "motif": "rings"
+      },
+      "changelog": [
+        {
+          "version": "0.1.0-preview.2",
+          "date": "2026-12",
+          "notes": "Vista previa: salas por código, LAN y conexión directa."
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "pvz-coop-online",
+      "title": "Plants vs. Zombies Online Co-op",
+      "shortTitle": "PvZ Co-op",
+      "tagline": "Defiende el barrio con hasta cuatro jardines conectados.",
+      "description": "Modo cooperativo online para 1 a 4 jugadores construido sobre una reimplementación comunitaria (LGPL-3.0). Incluye la campaña cooperativa «Raíces del Barrio», «El Cuerdo David», el Laboratorio de retos, perfiles, logros y repeticiones. Lee tu copia legítima de Plants vs. Zombies GOTY sin modificarla.",
+      "genres": [
+        "Estrategia",
+        "Tower defense",
+        "Cooperativo"
+      ],
+      "players": {
+        "min": 1,
+        "max": 4,
+        "online": true,
+        "local": false
+      },
+      "status": "beta",
+      "featured": true,
+      "versionHint": "1.1.0-RC25",
+      "languages": [
+        "es",
+        "en",
+        "pt-BR",
+        "ja"
+      ],
+      "requirements": {
+        "os": "Windows 10/11 64 bits",
+        "original": {
+          "kind": "pc-install",
+          "title": "Plants vs. Zombies GOTY Edition",
+          "sources": [
+            "Steam",
+            "EA",
+            "GOG"
+          ],
+          "note": "El proyecto solo lee tu instalación; nunca la modifica ni la redistribuye."
+        }
+      },
+      "legal": {
+        "classification": "requires_user_install",
+        "license": "LGPL-3.0-or-later (código del proyecto)",
+        "notes": "No incluye archivos de Plants vs. Zombies. Arte, música y campañas nuevas son originales del proyecto."
+      },
+      "network": {
+        "current": "Conexión directa por IP (LAN / Tailscale)",
+        "planned": "Transporte del launcher (EOS P2P con relay) — en evaluación",
+        "ports": []
+      },
+      "adapter": {
+        "kind": "external-launcher",
+        "windows": {
+          "installCandidates": [
+            "%LOCALAPPDATA%\\Programs\\PvZ Coop Online"
+          ],
+          "executable": "pvz-coop-launcher.exe",
+          "version": {
+            "source": "text",
+            "file": "install-version.txt"
+          },
+          "dataDirs": [
+            "%APPDATA%\\allen98637\\PvZMod\\userdata",
+            "%LOCALAPPDATA%\\PvZCoopOnline"
+          ],
+          "logDirs": [
+            "%LOCALAPPDATA%\\PvZCoopOnline\\logs"
+          ],
+          "distribution": {
+            "repo": "SC-Sergio/PvZ-Coop-Online-Updates",
+            "prerelease": true,
+            "installerPrefix": "PvZ-Coop-Online-Complete-",
+            "installerSuffix": "-Setup.exe",
+            "checksum": {
+              "kind": "sums",
+              "prefix": "PvZ-Coop-Online-"
+            },
+            "uninstallKey": "PvZCoopOnline"
+          }
+        }
+      },
+      "links": {
+        "releases": "https://github.com/SC-Sergio/PvZ-Coop-Online-Updates",
+        "sourcePrivate": "SC-Sergio/PvZ-Mutiplayer-Online"
+      },
+      "art": {
+        "hueA": 96,
+        "hueB": 28,
+        "motif": "petals"
+      },
+      "changelog": [
+        {
+          "version": "1.1.0-RC25",
+          "date": "2026-12-08",
+          "notes": "Edición completa de uso privado: historia cooperativa, Laboratorio, perfiles y diagnóstico exportable."
+        }
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "zombie-panic-online",
+      "title": "Zombie Panic Online",
+      "shortTitle": "Zombie Panic",
+      "tagline": "Cuatro héroes, un vecindario y demasiados monstruos.",
+      "description": "Edición cooperativa de 1 a 4 jugadores (local u online) sobre el emulador LakeSnes, con salas por invitación, reconexión durante la partida, audio espacial, repeticiones y actualizaciones firmadas. Requiere tu propia copia del cartucho original; el launcher genera una copia de trabajo privada y nunca modifica tu archivo.",
+      "genres": [
+        "Acción",
+        "Run and gun",
+        "Cooperativo"
+      ],
+      "players": {
+        "min": 1,
+        "max": 4,
+        "online": true,
+        "local": true
+      },
+      "status": "beta",
+      "featured": true,
+      "versionHint": "1.0.0-rc15",
+      "languages": [
+        "es"
+      ],
+      "requirements": {
+        "os": "Windows 10/11 64 bits",
+        "original": {
+          "kind": "cartridge-dump",
+          "title": "Zombies Ate My Neighbors (SNES, USA)",
+          "sources": [
+            "Volcado de tu propio cartucho"
+          ],
+          "note": "Se verifica por SHA-256. La ROM nunca se comparte ni se distribuye."
+        }
+      },
+      "legal": {
+        "classification": "requires_user_install",
+        "license": "Código propio + LakeSnes (MIT), asar (LGPL), Pillow (HPND)",
+        "notes": "No incluye ROM ni datos del juego."
+      },
+      "network": {
+        "current": "Salas por invitación sobre Tailscale o LAN",
+        "planned": "Transporte del launcher con relay automático — en evaluación",
+        "ports": []
+      },
+      "adapter": {
+        "kind": "external-launcher",
+        "windows": {
+          "installCandidates": [
+            "%LOCALAPPDATA%\\Programs\\ZombiePanicOnline"
+          ],
+          "executable": "ZombiePanicOnline.exe",
+          "version": {
+            "source": "json",
+            "file": "version.json",
+            "field": "version"
+          },
+          "dataDirs": [
+            "%LOCALAPPDATA%\\ZombiePanicOnline"
+          ],
+          "logDirs": [
+            "%LOCALAPPDATA%\\ZombiePanicOnline\\reports"
+          ],
+          "distribution": {
+            "repo": "SC-Sergio/Zombie-Panic-Online-Updates",
+            "prerelease": true,
+            "installerPrefix": "ZombiePanicOnline-",
+            "installerSuffix": "-Setup.exe",
+            "checksum": {
+              "kind": "sidecar"
+            },
+            "installerArgs": [
+              "/SILENT",
+              "/SUPPRESSMSGBOXES",
+              "/NORESTART",
+              "/SP-"
+            ],
+            "uninstallKey": "{6E1F3C2A-9B7D-4E55-A0C2-5A5B1E8D7F10}_is1"
+          },
+          "launchProfiles": [
+            {
+              "id": "local",
+              "label": "Partida local (sin el launcher del juego)",
+              "description": "Arranca la partida directamente en este PC para 1–4 jugadores con mandos. Las salas online, la preparación de la ROM y las actualizaciones siguen en el launcher del juego.",
+              "args": [
+                "play",
+                "--mode",
+                "local",
+                "--players",
+                "{players}",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 1,
+                "max": 4
+              }
+            },
+            {
+              "id": "online-host",
+              "label": "Partida online (anfitrión)",
+              "description": "La lanza el hub desde una sala: conexión por EOS sin escribir IP ni abrir puertos.",
+              "args": [
+                "play",
+                "--mode",
+                "host",
+                "--players",
+                "{players}",
+                "--participant",
+                "1",
+                "--bind",
+                "127.0.0.1",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--group-input-delay",
+                "{delay}",
+                "--wait",
+                "90",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 4
+              },
+              "online": {
+                "role": "host",
+                "bridge": "zpo-hmac"
+              }
+            },
+            {
+              "id": "online-join",
+              "label": "Partida online (invitado)",
+              "description": "La lanza el hub desde una sala: conexión por EOS sin escribir IP ni abrir puertos.",
+              "args": [
+                "play",
+                "--mode",
+                "join",
+                "--players",
+                "{players}",
+                "--participant",
+                "{participant}",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--group-input-delay",
+                "{delay}",
+                "--wait",
+                "90",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 4
+              },
+              "online": {
+                "role": "join",
+                "bridge": "zpo-hmac"
+              }
+            }
+          ]
+        }
+      },
+      "links": {
+        "releases": "https://github.com/SC-Sergio/Zombie-Panic-Online-Updates",
+        "sourcePrivate": "SC-Sergio/Proyecto-Zombie-Panic-Online-Coop"
+      },
+      "art": {
+        "hueA": 352,
+        "hueB": 268,
+        "motif": "scanlines"
+      },
+      "changelog": [
+        {
+          "version": "1.0.0-rc15",
+          "date": "2026-12-03",
+          "notes": "Release candidate 15."
+        },
+        {
+          "version": "1.0.0-rc12",
+          "date": "2026-11",
+          "notes": "Audio espacial y reconexión durante la partida."
+        }
+      ]
+    }
+  ]
+}

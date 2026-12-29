@@ -1,5 +1,5 @@
 {
   "keyId": "roh-pkg-2026-01",
   "algorithm": "ed25519",
-  "signature": "DxElgfVBo1bdb7FFo+diT/TGNca67O+tMwpMKvxXupcrQ3sQ/KP70+Gxd+qIw5gpD11aIB4tOs/xgxPEzWi3Ag=="
+  "signature": "/it2KDtMPieMtAGtJI1C6Uh5xEONvJukkCN3xGIrvTZfmyFR//jMWf/iBhFGr7J20d8GHFu84U16I0rRWPOVCw=="
 }

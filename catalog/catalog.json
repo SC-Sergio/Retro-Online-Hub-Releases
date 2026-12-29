@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 2,
-  "generatedAt": "2026-12-18T08:57:46Z",
-  "minLauncherVersion": "0.2.1",
+  "revision": 3,
+  "generatedAt": "2026-12-29T08:20:09Z",
+  "minLauncherVersion": "0.3.0-rc.7",
   "games": [
     {
       "schema": 1,
@@ -47,7 +47,10 @@
       "network": {
         "current": "RetroArch Netplay sobre Tailscale",
         "planned": "Puente de transporte del launcher — requiere análisis de Netplay",
-        "ports": []
+        "ports": [
+          "TCP 55435",
+          "TCP 55437"
+        ]
       },
       "adapter": {
         "kind": "external-launcher",
@@ -79,6 +82,52 @@
               "/SP-"
             ],
             "uninstallKey": "{C4AF057E-A5F0-47AA-BEAA-FF8EC57975E2}_is1"
+          },
+          "readiness": [
+            {
+              "id": "original",
+              "base": "%LOCALAPPDATA%\\BMFMO-Online",
+              "test": {
+                "kind": "anyFile",
+                "paths": [
+                  "rom/*.sfc",
+                  "rom/*.smc"
+                ],
+                "minBytes": 524288
+              },
+              "missing": "needs_setup",
+              "message": "Falta indicar tu copia de Biker Mice from Mars. Abre el launcher del juego y elígela; no sale de tu equipo."
+            }
+          ],
+          "playProcesses": [
+            "retroarch.exe"
+          ],
+          "online": {
+            "howTo": "El anfitrión crea la sala en el launcher de Biker Mice y pasa por el chat del hub su dirección de Tailscale; los demás la escriben en ese mismo launcher. Todos necesitáis Tailscale o estar en la misma red.",
+            "supports": [
+              "prepare",
+              "version"
+            ],
+            "guide": {
+              "host": [
+                "Conecta Tailscale (o estad todos en la misma red).",
+                "Abre Biker Mice con el botón «Abrir BMFMO Online» de esta sala: se abre su propio launcher.",
+                "Crea la sala en ese launcher.",
+                "Envía al grupo tu dirección de Tailscale con el cuadro «Código del juego» de esta sala."
+              ],
+              "guest": [
+                "Conecta Tailscale (o estad todos en la misma red).",
+                "Abre Biker Mice con el botón «Abrir BMFMO Online» de esta sala: se abre su propio launcher.",
+                "Escribe en ese launcher la dirección de Tailscale del anfitrión (la deja en el cuadro «Código del juego» de esta sala) y entra en su sala."
+              ],
+              "share": "tu dirección de Tailscale",
+              "tailscale": "required",
+              "ownLauncher": true,
+              "hubVerifies": [
+                "Que todos tenéis el juego instalado y preparado",
+                "Que todos usáis la misma versión"
+              ]
+            }
           }
         }
       },
@@ -94,8 +143,8 @@
       "changelog": [
         {
           "version": "0.3.8-rc",
-          "date": "2026-11",
-          "notes": "Vista previa experimental de 3 jugadores; pendiente de validación entre tres equipos."
+          "date": "2026-12-01",
+          "notes": "Vista previa experimental de 3 jugadores."
         }
       ]
     },
@@ -136,13 +185,15 @@
       },
       "legal": {
         "classification": "requires_user_install",
-        "license": "Código propio (ver repositorio) + emulador de terceros",
+        "license": "GPL-3.0-or-later (código del proyecto) + Gopher64 (GPL-3.0)",
         "notes": "Sin ROM. Revisar licencia del núcleo de emulación antes de cualquier publicación pública."
       },
       "network": {
         "current": "Netplay propio con servicio de señalización",
         "planned": "Migrar señalización al servicio común del launcher",
-        "ports": []
+        "ports": [
+          "TCP 3536"
+        ]
       },
       "adapter": {
         "kind": "external-launcher",
@@ -173,6 +224,55 @@
               "/P"
             ],
             "uninstallKey": "Bomberman 64 Online Multiplayer"
+          },
+          "readiness": [
+            {
+              "id": "original",
+              "base": "%LOCALAPPDATA%\\io.github.scsergio.bm64online",
+              "test": {
+                "kind": "anyFile",
+                "paths": [
+                  {
+                    "path": "hub-ready.json",
+                    "minBytes": 2
+                  },
+                  "patched-roms/bm64-enhanced-*.z64"
+                ],
+                "minBytes": 4194304
+              },
+              "missing": "needs_setup",
+              "message": "Falta preparar tu copia de Bomberman 64. Abre el launcher del juego y elígela; no sale de tu equipo."
+            }
+          ],
+          "playProcesses": [
+            "gopher64.exe"
+          ],
+          "online": {
+            "howTo": "El anfitrión crea la sala en el launcher de Bomberman 64 y pasa por el chat del hub el código que genera; los demás lo escriben en ese mismo launcher. Todos necesitáis Tailscale o estar en la misma red.",
+            "supports": [
+              "prepare",
+              "version"
+            ],
+            "guide": {
+              "host": [
+                "Conecta Tailscale (o estad todos en la misma red).",
+                "Abre Bomberman 64 con el botón «Abrir BM64 Online» de esta sala: se abre su propio launcher.",
+                "Crea la sala en ese launcher: genera un código propio del juego.",
+                "Envía ese código al grupo con el cuadro «Código del juego» de esta sala."
+              ],
+              "guest": [
+                "Conecta Tailscale (o estad todos en la misma red).",
+                "Abre Bomberman 64 con el botón «Abrir BM64 Online» de esta sala: se abre su propio launcher.",
+                "Escribe en ese launcher el código que el anfitrión deja en el cuadro «Código del juego» de esta sala. No es el código de la sala del hub."
+              ],
+              "share": "el código que genera el launcher del juego",
+              "tailscale": "required",
+              "ownLauncher": true,
+              "hubVerifies": [
+                "Que todos tenéis el juego instalado y preparado",
+                "Que todos usáis la misma versión"
+              ]
+            }
           }
         }
       },
@@ -187,8 +287,8 @@
       },
       "changelog": [
         {
-          "version": "0.2.0-preview.5",
-          "date": "2026-12",
+          "version": "0.6.0-preview.4",
+          "date": "2026-12-07",
           "notes": "Correcciones de playtest, lag de inicio y panorámico."
         }
       ]
@@ -213,7 +313,7 @@
       },
       "status": "preview",
       "featured": false,
-      "versionHint": "0.1.0-preview.4",
+      "versionHint": "0.1.0-preview.6",
       "languages": [
         "es"
       ],
@@ -234,7 +334,7 @@
         "notes": "Revisar la licencia del port base antes de cualquier distribución fuera del grupo privado."
       },
       "network": {
-        "current": "Salas por código sobre Tailscale o UDP 27008",
+        "current": "Partidas desde la sala del hub, sin IP ni Tailscale. También salas propias por código sobre Tailscale o UDP 27008",
         "planned": "Transporte del launcher con NAT traversal",
         "ports": [
           "UDP 27008"
@@ -269,7 +369,125 @@
               "--silent",
               "--no-shortcuts"
             ]
-          }
+          },
+          "readiness": [
+            {
+              "id": "engine",
+              "base": "install",
+              "test": {
+                "kind": "fileList",
+                "file": "engine-manifest.json",
+                "requires": [
+                  "game/ge007.x86_64.exe",
+                  "server/ge007-netserver.exe",
+                  "game/prepare-assets/ge007-convert.exe"
+                ]
+              },
+              "missing": "preparation_pending",
+              "message": "Falta compilar el motor del juego. Necesita Internet y unos 3 GB libres; suele tardar de 2 a 15 minutos."
+            },
+            {
+              "id": "original",
+              "base": "install",
+              "test": {
+                "kind": "anyFile",
+                "paths": [
+                  "game/data/ge007.ntsc-final.z64",
+                  "game/data/ge007.pal-final.z64",
+                  "game/data/ge007.jpn-final.z64"
+                ],
+                "minBytes": 4194304
+              },
+              "missing": "needs_setup",
+              "message": "Falta indicar tu copia de GoldenEye 007. Abre el configurador y elígela; no sale de tu equipo."
+            }
+          ],
+          "playProcesses": [
+            "ge007.x86_64.exe"
+          ],
+          "installHint": "El instalador descarga las herramientas y compila el motor: puede tardar de 2 a 15 minutos y no muestra ventana.",
+          "online": {
+            "contract": 1,
+            "minVersion": "0.1.0-preview.6",
+            "delayPolicy": "lockstep",
+            "gameTraffic": "tunnel",
+            "directStart": true,
+            "monitorsConnection": true,
+            "supports": [
+              "prepare",
+              "version",
+              "players",
+              "create",
+              "join",
+              "invite",
+              "transport",
+              "state",
+              "progress",
+              "disconnect-reason",
+              "close"
+            ],
+            "howTo": "Pulsa JUGAR en la sala: el juego se abre a todos dentro de la misma partida. El anfitrión puede cambiar mapa, modo y armas durante la cuenta atrás de 20 segundos, o poner LISTO en No para elegir con calma."
+          },
+          "launchProfiles": [
+            {
+              "id": "online-host",
+              "label": "Partida online (anfitrión)",
+              "description": "Abre la sala en este PC y espera a los demás jugadores.",
+              "args": [
+                "--hub-session",
+                "host",
+                "--players",
+                "{players}",
+                "--participant",
+                "{participant}",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--delay",
+                "{delay}",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 4
+              },
+              "online": {
+                "role": "host",
+                "bridge": "ws-path"
+              }
+            },
+            {
+              "id": "online-join",
+              "label": "Partida online (invitado)",
+              "description": "Entra en la partida del anfitrión.",
+              "args": [
+                "--hub-session",
+                "join",
+                "--players",
+                "{players}",
+                "--participant",
+                "{participant}",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--delay",
+                "{delay}",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 4
+              },
+              "online": {
+                "role": "join",
+                "bridge": "ws-path"
+              }
+            }
+          ]
         }
       },
       "links": {
@@ -282,6 +500,11 @@
         "motif": "rings"
       },
       "changelog": [
+        {
+          "version": "0.1.0-preview.6",
+          "date": "2026-12",
+          "notes": "JUGAR desde la sala del hub, de 2 a 4 jugadores, sin invitaciones ni Tailscale. No juega con preview.4."
+        },
         {
           "version": "0.1.0-preview.2",
           "date": "2026-12",
@@ -366,7 +589,55 @@
               "kind": "sums",
               "prefix": "PvZ-Coop-Online-"
             },
+            "installerArgs": [
+              "--no-launch"
+            ],
             "uninstallKey": "PvZCoopOnline"
+          },
+          "readiness": [
+            {
+              "id": "original",
+              "base": "%LOCALAPPDATA%\\PvZCoopOnline",
+              "test": {
+                "kind": "iniFolder",
+                "file": "launcher.ini",
+                "key": "gamedata",
+                "contains": "main.pak"
+              },
+              "missing": "needs_setup",
+              "message": "Falta localizar tu copia de Plants vs. Zombies. Abre el launcher del juego: la busca sola o te deja elegir la carpeta."
+            }
+          ],
+          "playProcesses": [
+            "pvz-mod.exe"
+          ],
+          "online": {
+            "howTo": "El anfitrión crea la partida en el menú ONLINE de PvZ y pasa por el chat del hub la IP que le muestra el juego; los demás pulsan UNIRME y la pegan. Todos necesitáis Tailscale o estar en la misma red.",
+            "supports": [
+              "prepare",
+              "version"
+            ],
+            "guide": {
+              "host": [
+                "Conecta Tailscale (o estad todos en la misma red).",
+                "Abre Plants vs. Zombies con el botón «Abrir PvZ Co-op» de esta sala y entra en su menú ONLINE.",
+                "Crea la partida: el juego te enseña una IP.",
+                "Envía esa IP al grupo con el cuadro «Código del juego» de esta sala.",
+                "Cuando hayan entrado, empieza la partida dentro del juego."
+              ],
+              "guest": [
+                "Conecta Tailscale (o estad todos en la misma red).",
+                "Abre Plants vs. Zombies con el botón «Abrir PvZ Co-op» de esta sala y entra en su menú ONLINE.",
+                "Pulsa UNIRME y pega la IP que el anfitrión deja en el cuadro «Código del juego» de esta sala."
+              ],
+              "share": "la IP que muestra el juego",
+              "tailscale": "required",
+              "ownLauncher": false,
+              "hubVerifies": [
+                "Que todos tenéis el juego instalado y preparado",
+                "Que todos usáis la misma versión"
+              ]
+            }
           }
         }
       },
@@ -407,7 +678,7 @@
       },
       "status": "beta",
       "featured": true,
-      "versionHint": "1.0.0-rc15",
+      "versionHint": "1.0.0-rc15.1",
       "languages": [
         "es"
       ],
@@ -428,8 +699,8 @@
         "notes": "No incluye ROM ni datos del juego."
       },
       "network": {
-        "current": "Salas por invitación sobre Tailscale o LAN",
-        "planned": "Transporte del launcher con relay automático — en evaluación",
+        "current": "Salas del hub, sin IP ni VPN (en pruebas). El juego conserva las suyas por Tailscale o red local",
+        "planned": "Probar las salas del hub entre dos casas",
         "ports": []
       },
       "adapter": {
@@ -553,7 +824,51 @@
                 "bridge": "zpo-hmac"
               }
             }
-          ]
+          ],
+          "readiness": [
+            {
+              "id": "original",
+              "base": "%LOCALAPPDATA%\\ZombiePanicOnline",
+              "test": {
+                "kind": "anyFile",
+                "paths": [
+                  "ZombiePanicOnline-V1.0.sfc"
+                ],
+                "minBytes": 2097152
+              },
+              "missing": "needs_setup",
+              "message": "Falta preparar tu copia de Zombie Panic. Abre el launcher del juego y elígela; no sale de tu equipo."
+            }
+          ],
+          "playProcesses": [
+            "ZombiePanicOnline.exe"
+          ],
+          "online": {
+            "contract": 1,
+            "minVersion": "1.0.0-rc15.1",
+            "directStart": true,
+            "monitorsConnection": true,
+            "supports": [
+              "prepare",
+              "version",
+              "players",
+              "create",
+              "join",
+              "invite",
+              "transport",
+              "state",
+              "progress",
+              "disconnect-reason",
+              "close"
+            ],
+            "rejoin": {
+              "args": [
+                "--rejoin"
+              ],
+              "waitSeconds": 180,
+              "seatSeconds": 43200
+            }
+          }
         }
       },
       "links": {
@@ -567,13 +882,18 @@
       },
       "changelog": [
         {
+          "version": "1.0.0-rc15.1",
+          "date": "2026-12",
+          "notes": "Exploración libre: ya se puede pasar del nivel 4 al 5. Esperar a los demás ya no cancela la partida si alguien cierra antes de empezar."
+        },
+        {
           "version": "1.0.0-rc15",
           "date": "2026-12-03",
           "notes": "Release candidate 15."
         },
         {
           "version": "1.0.0-rc12",
-          "date": "2026-11",
+          "date": "2026-12-01",
           "notes": "Audio espacial y reconexión durante la partida."
         }
       ]

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": 3,
-  "generatedAt": "2026-12-29T08:20:09Z",
+  "revision": 4,
+  "generatedAt": "2026-12-29T13:07:36Z",
   "minLauncherVersion": "0.3.0-rc.7",
   "games": [
     {
@@ -532,7 +532,7 @@
       },
       "status": "beta",
       "featured": true,
-      "versionHint": "1.1.0-RC25",
+      "versionHint": "1.1.0-RC26",
       "languages": [
         "es",
         "en",
@@ -558,8 +558,8 @@
         "notes": "No incluye archivos de Plants vs. Zombies. Arte, música y campañas nuevas son originales del proyecto."
       },
       "network": {
-        "current": "Conexión directa por IP (LAN / Tailscale)",
-        "planned": "Transporte del launcher (EOS P2P con relay) — en evaluación",
+        "current": "Salas del hub, sin IP ni VPN (en pruebas). El juego conserva las suyas por IP, Tailscale o red local",
+        "planned": "Probar las salas del hub entre dos casas",
         "ports": []
       },
       "adapter": {
@@ -611,33 +611,97 @@
           "playProcesses": [
             "pvz-mod.exe"
           ],
+          "launchProfiles": [
+            {
+              "id": "online-host",
+              "label": "Partida online (anfitrión)",
+              "description": "La abre el hub desde una sala: sin códigos, sin direcciones y sin Tailscale. El nivel y las plantas se eligen dentro del juego.",
+              "args": [
+                "--hub-session",
+                "host",
+                "--players",
+                "{players}",
+                "--participant",
+                "1",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--delay",
+                "{delay}",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 4
+              },
+              "online": {
+                "role": "host",
+                "bridge": {
+                  "hmac-hello": {
+                    "magic": "PVZH",
+                    "size": 48,
+                    "tag": "end"
+                  }
+                }
+              }
+            },
+            {
+              "id": "online-join",
+              "label": "Partida online (invitado)",
+              "description": "La abre el hub desde una sala: sin códigos, sin direcciones y sin Tailscale. El nivel y las plantas se eligen dentro del juego.",
+              "args": [
+                "--hub-session",
+                "join",
+                "--players",
+                "{players}",
+                "--participant",
+                "{participant}",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--delay",
+                "{delay}",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 4
+              },
+              "online": {
+                "role": "join",
+                "bridge": {
+                  "hmac-hello": {
+                    "magic": "PVZH",
+                    "size": 48,
+                    "tag": "end"
+                  }
+                }
+              }
+            }
+          ],
           "online": {
-            "howTo": "El anfitrión crea la partida en el menú ONLINE de PvZ y pasa por el chat del hub la IP que le muestra el juego; los demás pulsan UNIRME y la pegan. Todos necesitáis Tailscale o estar en la misma red.",
+            "directStart": true,
+            "monitorsConnection": true,
+            "contract": 1,
+            "minVersion": "1.1.0-RC26",
+            "delayPolicy": "lockstep",
             "supports": [
               "prepare",
-              "version"
-            ],
-            "guide": {
-              "host": [
-                "Conecta Tailscale (o estad todos en la misma red).",
-                "Abre Plants vs. Zombies con el botón «Abrir PvZ Co-op» de esta sala y entra en su menú ONLINE.",
-                "Crea la partida: el juego te enseña una IP.",
-                "Envía esa IP al grupo con el cuadro «Código del juego» de esta sala.",
-                "Cuando hayan entrado, empieza la partida dentro del juego."
-              ],
-              "guest": [
-                "Conecta Tailscale (o estad todos en la misma red).",
-                "Abre Plants vs. Zombies con el botón «Abrir PvZ Co-op» de esta sala y entra en su menú ONLINE.",
-                "Pulsa UNIRME y pega la IP que el anfitrión deja en el cuadro «Código del juego» de esta sala."
-              ],
-              "share": "la IP que muestra el juego",
-              "tailscale": "required",
-              "ownLauncher": false,
-              "hubVerifies": [
-                "Que todos tenéis el juego instalado y preparado",
-                "Que todos usáis la misma versión"
-              ]
-            }
+              "version",
+              "players",
+              "create",
+              "join",
+              "invite",
+              "transport",
+              "state",
+              "progress",
+              "disconnect-reason",
+              "close"
+            ]
           }
         }
       },
@@ -651,6 +715,11 @@
         "motif": "petals"
       },
       "changelog": [
+        {
+          "version": "1.1.0-RC26",
+          "date": "2026-12-29",
+          "notes": "Partidas directas desde las salas del hub, escenas de victoria y derrota y música del Jardín Zen."
+        },
         {
           "version": "1.1.0-RC25",
           "date": "2026-12-08",

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": 4,
-  "generatedAt": "2026-12-29T13:07:36Z",
+  "revision": 5,
+  "generatedAt": "2026-12-31T13:03:55Z",
   "minLauncherVersion": "0.3.0-rc.7",
   "games": [
     {
@@ -24,7 +24,7 @@
       },
       "status": "alpha",
       "featured": false,
-      "versionHint": "0.3.8-rc",
+      "versionHint": "0.3.9-rc",
       "languages": [
         "es"
       ],
@@ -45,8 +45,8 @@
         "notes": "La licencia de Snes9x prohíbe el uso comercial: compatible con una plataforma sin fines de lucro, pero impide cualquier monetización ligada a este título."
       },
       "network": {
-        "current": "RetroArch Netplay sobre Tailscale",
-        "planned": "Puente de transporte del launcher — requiere análisis de Netplay",
+        "current": "Salas del hub, sin IP ni VPN (en pruebas). El juego conserva las suyas por Tailscale o red local",
+        "planned": "Probar las salas del hub entre dos y tres casas",
         "ports": [
           "TCP 55435",
           "TCP 55437"
@@ -102,32 +102,97 @@
           "playProcesses": [
             "retroarch.exe"
           ],
+          "launchProfiles": [
+            {
+              "id": "online-host",
+              "label": "Partida online (anfitrión)",
+              "description": "La lanza el hub desde una sala: abre el juego solo cuando están todos.",
+              "args": [
+                "--hub-session",
+                "host",
+                "--players",
+                "{players}",
+                "--participant",
+                "1",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--delay",
+                "{delay}",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 3
+              },
+              "online": {
+                "role": "host",
+                "bridge": {
+                  "hmac-hello": {
+                    "magic": "BMFH",
+                    "size": 68,
+                    "tag": "end"
+                  }
+                }
+              }
+            },
+            {
+              "id": "online-join",
+              "label": "Partida online (invitado)",
+              "description": "La lanza el hub desde una sala: entra solo, sin escribir direcciones ni usar Tailscale.",
+              "args": [
+                "--hub-session",
+                "join",
+                "--players",
+                "{players}",
+                "--participant",
+                "{participant}",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--delay",
+                "{delay}",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 3
+              },
+              "online": {
+                "role": "join",
+                "bridge": {
+                  "hmac-hello": {
+                    "magic": "BMFH",
+                    "size": 68,
+                    "tag": "end"
+                  }
+                }
+              }
+            }
+          ],
           "online": {
-            "howTo": "El anfitrión crea la sala en el launcher de Biker Mice y pasa por el chat del hub su dirección de Tailscale; los demás la escriben en ese mismo launcher. Todos necesitáis Tailscale o estar en la misma red.",
+            "directStart": true,
+            "contract": 1,
+            "minVersion": "0.3.9-rc",
+            "monitorsConnection": true,
+            "delayPolicy": "rollback",
             "supports": [
               "prepare",
-              "version"
-            ],
-            "guide": {
-              "host": [
-                "Conecta Tailscale (o estad todos en la misma red).",
-                "Abre Biker Mice con el botón «Abrir BMFMO Online» de esta sala: se abre su propio launcher.",
-                "Crea la sala en ese launcher.",
-                "Envía al grupo tu dirección de Tailscale con el cuadro «Código del juego» de esta sala."
-              ],
-              "guest": [
-                "Conecta Tailscale (o estad todos en la misma red).",
-                "Abre Biker Mice con el botón «Abrir BMFMO Online» de esta sala: se abre su propio launcher.",
-                "Escribe en ese launcher la dirección de Tailscale del anfitrión (la deja en el cuadro «Código del juego» de esta sala) y entra en su sala."
-              ],
-              "share": "tu dirección de Tailscale",
-              "tailscale": "required",
-              "ownLauncher": true,
-              "hubVerifies": [
-                "Que todos tenéis el juego instalado y preparado",
-                "Que todos usáis la misma versión"
-              ]
-            }
+              "version",
+              "players",
+              "create",
+              "join",
+              "invite",
+              "transport",
+              "state",
+              "progress",
+              "disconnect-reason",
+              "close"
+            ]
           }
         }
       },
@@ -141,6 +206,11 @@
         "motif": "speed"
       },
       "changelog": [
+        {
+          "version": "0.3.9-rc",
+          "date": "2026-12-31",
+          "notes": "Partidas directas desde las salas del hub para 2 o 3 jugadores. Tras un corte breve, el juego vuelve solo a su puesto."
+        },
         {
           "version": "0.3.8-rc",
           "date": "2026-12-01",

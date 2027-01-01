@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": 5,
-  "generatedAt": "2026-12-31T13:03:55Z",
+  "revision": 6,
+  "generatedAt": "2027-01-01T07:55:30Z",
   "minLauncherVersion": "0.3.0-rc.7",
   "games": [
     {
@@ -224,7 +224,7 @@
       "title": "Bomberman 64 Online",
       "shortTitle": "BM64 Online",
       "tagline": "Batallas de bombas para cuatro, cada uno desde su casa.",
-      "description": "Launcher en Rust/Tauri con emulación de Nintendo 64, netplay, menús nativos y modo batalla mejorado. Requiere tu propia copia del cartucho original.",
+      "description": "Batallas de 2 a 4 en HD, con escenarios, bombas y poderes propios y opciones dentro de los menús del juego. Requiere tu propia copia del cartucho original.",
       "genres": [
         "Party",
         "Batalla",
@@ -238,7 +238,7 @@
       },
       "status": "preview",
       "featured": true,
-      "versionHint": "0.6.0-preview.5",
+      "versionHint": "0.7.0-preview.1",
       "languages": [
         "es"
       ],
@@ -259,11 +259,9 @@
         "notes": "Sin ROM. Revisar licencia del núcleo de emulación antes de cualquier publicación pública."
       },
       "network": {
-        "current": "Netplay propio con servicio de señalización",
-        "planned": "Migrar señalización al servicio común del launcher",
-        "ports": [
-          "TCP 3536"
-        ]
+        "current": "Salas del hub, sin códigos ni VPN (en pruebas). Durante la batalla los juegos se conectan directamente entre sí",
+        "planned": "Probar las salas del hub entre varias casas",
+        "ports": []
       },
       "adapter": {
         "kind": "external-launcher",
@@ -305,44 +303,94 @@
                   {
                     "path": "hub-ready.json",
                     "minBytes": 2
-                  },
-                  "patched-roms/bm64-enhanced-*.z64"
+                  }
                 ],
                 "minBytes": 4194304
               },
               "missing": "needs_setup",
-              "message": "Falta preparar tu copia de Bomberman 64. Abre el launcher del juego y elígela; no sale de tu equipo."
+              "message": "Falta preparar Bomberman 64. Abre el juego una vez y, si te la pide, elige tu copia; no sale de tu equipo."
             }
           ],
           "playProcesses": [
             "gopher64.exe"
           ],
+          "launchProfiles": [
+            {
+              "id": "online-host",
+              "label": "Partida online (anfitrión)",
+              "description": "La abre el hub desde una sala: sin códigos, sin direcciones y sin Tailscale. Las reglas y el escenario se eligen dentro del juego.",
+              "args": [
+                "--hub-session",
+                "host",
+                "--players",
+                "{players}",
+                "--participant",
+                "1",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--delay",
+                "{delay}",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 4
+              },
+              "online": {
+                "role": "host",
+                "bridge": "ws-path"
+              }
+            },
+            {
+              "id": "online-join",
+              "label": "Partida online (invitado)",
+              "description": "La abre el hub desde una sala: sin códigos, sin direcciones y sin Tailscale. Las reglas y el escenario se eligen dentro del juego.",
+              "args": [
+                "--hub-session",
+                "join",
+                "--players",
+                "{players}",
+                "--participant",
+                "{participant}",
+                "--port",
+                "{port}",
+                "--key",
+                "{key}",
+                "--delay",
+                "{delay}",
+                "--status-file",
+                "{statusFile}"
+              ],
+              "players": {
+                "min": 2,
+                "max": 4
+              },
+              "online": {
+                "role": "join",
+                "bridge": "ws-path"
+              }
+            }
+          ],
           "online": {
-            "howTo": "El anfitrión crea la sala en el launcher de Bomberman 64 y pasa por el chat del hub el código que genera; los demás lo escriben en ese mismo launcher. Todos necesitáis Tailscale o estar en la misma red.",
+            "directStart": true,
+            "contract": 1,
+            "minVersion": "0.7.0-preview.1",
+            "delayPolicy": "rollback",
+            "linkEndsAfterStart": true,
+            "gameTraffic": "own-p2p",
             "supports": [
               "prepare",
-              "version"
-            ],
-            "guide": {
-              "host": [
-                "Conecta Tailscale (o estad todos en la misma red).",
-                "Abre Bomberman 64 con el botón «Abrir BM64 Online» de esta sala: se abre su propio launcher.",
-                "Crea la sala en ese launcher: genera un código propio del juego.",
-                "Envía ese código al grupo con el cuadro «Código del juego» de esta sala."
-              ],
-              "guest": [
-                "Conecta Tailscale (o estad todos en la misma red).",
-                "Abre Bomberman 64 con el botón «Abrir BM64 Online» de esta sala: se abre su propio launcher.",
-                "Escribe en ese launcher el código que el anfitrión deja en el cuadro «Código del juego» de esta sala. No es el código de la sala del hub."
-              ],
-              "share": "el código que genera el launcher del juego",
-              "tailscale": "required",
-              "ownLauncher": true,
-              "hubVerifies": [
-                "Que todos tenéis el juego instalado y preparado",
-                "Que todos usáis la misma versión"
-              ]
-            }
+              "version",
+              "players",
+              "create",
+              "join",
+              "invite",
+              "state",
+              "close"
+            ]
           }
         }
       },
@@ -356,6 +404,11 @@
         "motif": "grid"
       },
       "changelog": [
+        {
+          "version": "0.7.0-preview.1",
+          "date": "2027-01-01",
+          "notes": "Partidas de 2 a 4 desde las salas del hub, imagen HD sin marco negro y calidad automática."
+        },
         {
           "version": "0.6.0-preview.4",
           "date": "2026-12-07",
